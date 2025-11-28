@@ -10,6 +10,9 @@
 #   uses storeconfigs on the Puppet Server to export/collect resources
 #   from all balancer members.
 #
+# @param package_manage
+#   Decide whether the module should manage the installation of
+#   haproxy package. Defaults to true
 #
 # @param package_ensure
 #   Ensure the package is present (installed), absent or a specific version.
@@ -167,6 +170,7 @@
 #
 define haproxy::instance (
   Variant[Enum['present', 'absent', 'purged', 'disabled', 'installed', 'latest'], String[1]] $package_ensure = 'present',
+  Boolean                                      $package_manage       = true,
   Optional[String]                             $package_name         = undef,
   Array[String[1]]                             $install_options      = [],
   Variant[Enum['running', 'stopped'], Boolean] $service_ensure       = 'running',
@@ -236,6 +240,7 @@ define haproxy::instance (
     package_name    => $package_name,
     package_ensure  => $package_ensure,
     install_options => $install_options,
+    package_manage => $package_manage,
   }
   haproxy::service { $title:
     instance_name     => $instance_service_name,
