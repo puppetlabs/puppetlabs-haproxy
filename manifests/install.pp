@@ -14,7 +14,7 @@ define haproxy::install (
     fail("Use of private class ${name} by ${caller_module_name}")
   }
 
-  if $package_manage {
+  if $package_manage and $package_name != undef {
     package { $package_name:
       ensure          => $package_ensure,
       install_options => $install_options,

@@ -510,7 +510,7 @@ describe 'haproxy::instance' do
           let(:params) do
             {
               'package_ensure' => 'present',
-              'package_name'   => 'customhaproxy',
+              'package_name' => 'customhaproxy',
               'package_manage' => false,
               'service_ensure' => 'running',
 

@@ -240,7 +240,7 @@ define haproxy::instance (
     package_name    => $package_name,
     package_ensure  => $package_ensure,
     install_options => $install_options,
-    package_manage => $package_manage,
+    package_manage  => $package_manage,
   }
   haproxy::service { $title:
     instance_name     => $instance_service_name,
